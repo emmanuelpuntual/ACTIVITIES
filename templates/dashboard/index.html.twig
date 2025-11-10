@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+    <h1>Welcome to the Dashboard!</h1>
+
+    {% if 'ROLE_ADMIN' in roles %}
+        <p>You are logged in as <strong>{{ username }}</strong>.</p>
+        <p><span style="color: green;">You are logged in as Admin. You have full access.</span></p>
+    {% elseif 'ROLE_USER' in roles %}
+        <p>You are logged in as <strong>{{ username }}</strong>.</p>
+        <p><span style="color: blue;">You are logged in as Regular User. Limited access granted.</span></p>
+    {% else %}
+        <p>You have no specific roles assigned.</p>
+    {% endif %}
+{% endblock %}
